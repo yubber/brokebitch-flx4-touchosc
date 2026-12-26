@@ -1,0 +1,1123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MixxxControllerPreset schemaVersion="1" mixxxVersion="2.6">
+    <info>
+        <name>TouchOSC FLX4 (Mk1)</name>
+        <author>Generated for the bruhosc layout</author>
+        <description>Mixxx mapping for a TouchOSC Mk1 layout that follows the Pioneer DDJ-FLX4 MIDI message list. SHIFT, pad modes, jog scratching and sync long-press are handled in the script. Deck 1 and deck 2.</description>
+    </info>
+    <controller id="TouchOSC-FLX4">
+        <scriptfiles>
+            <file functionprefix="TouchOSCFLX4" filename="TouchOSC-FLX4-script.js"/>
+        </scriptfiles>
+        <controls>
+            <!-- DECK 1 buttons: note on (0x90) and note off (0x80) -->
+            <control>
+                <description>PLAY/PAUSE (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x90</status>
+                <midino>0x0B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PLAY/PAUSE (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x80</status>
+                <midino>0x0B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>CUE (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x90</status>
+                <midino>0x0C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>CUE (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x80</status>
+                <midino>0x0C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>LOOP IN (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x90</status>
+                <midino>0x10</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>LOOP IN (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x80</status>
+                <midino>0x10</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>LOOP OUT (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x90</status>
+                <midino>0x11</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>LOOP OUT (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x80</status>
+                <midino>0x11</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>SHIFT (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x90</status>
+                <midino>0x3F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>SHIFT (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x80</status>
+                <midino>0x3F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>JOG DIAL touch (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x90</status>
+                <midino>0x36</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>JOG DIAL touch (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x80</status>
+                <midino>0x36</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>4 BEAT / EXIT (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x90</status>
+                <midino>0x4D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>4 BEAT / EXIT (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x80</status>
+                <midino>0x4D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>CUE/LOOP CALL &lt; (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x90</status>
+                <midino>0x51</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>CUE/LOOP CALL &lt; (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x80</status>
+                <midino>0x51</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>CUE/LOOP CALL &gt; (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x90</status>
+                <midino>0x53</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>CUE/LOOP CALL &gt; (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x80</status>
+                <midino>0x53</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>CH CUE (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x90</status>
+                <midino>0x54</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>CH CUE (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x80</status>
+                <midino>0x54</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>BEAT SYNC (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x90</status>
+                <midino>0x58</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>BEAT SYNC (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x80</status>
+                <midino>0x58</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>HOT CUE MODE (shift: KEYBOARD) (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x90</status>
+                <midino>0x1B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>HOT CUE MODE (shift: KEYBOARD) (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x80</status>
+                <midino>0x1B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD FX 1 MODE (shift: PAD FX 2) (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x90</status>
+                <midino>0x1E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD FX 1 MODE (shift: PAD FX 2) (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x80</status>
+                <midino>0x1E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>BEAT JUMP MODE (shift: BEAT LOOP) (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x90</status>
+                <midino>0x20</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>BEAT JUMP MODE (shift: BEAT LOOP) (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x80</status>
+                <midino>0x20</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>SAMPLER MODE (shift: KEY SHIFT) (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x90</status>
+                <midino>0x22</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>SAMPLER MODE (shift: KEY SHIFT) (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x80</status>
+                <midino>0x22</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <!-- DECK 1 pads 1-8 (0x97); the pad mode is tracked in the script -->
+            <control>
+                <description>PAD 1 (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x97</status>
+                <midino>0x00</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 1 (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x87</status>
+                <midino>0x00</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 2 (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x97</status>
+                <midino>0x01</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 2 (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x87</status>
+                <midino>0x01</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 3 (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x97</status>
+                <midino>0x02</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 3 (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x87</status>
+                <midino>0x02</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 4 (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x97</status>
+                <midino>0x03</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 4 (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x87</status>
+                <midino>0x03</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 5 (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x97</status>
+                <midino>0x04</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 5 (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x87</status>
+                <midino>0x04</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 6 (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x97</status>
+                <midino>0x05</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 6 (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x87</status>
+                <midino>0x05</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 7 (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x97</status>
+                <midino>0x06</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 7 (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x87</status>
+                <midino>0x06</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 8 (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x97</status>
+                <midino>0x07</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 8 (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x87</status>
+                <midino>0x07</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <!-- DECK 1 knobs and faders (0xB0) -->
+            <control>
+                <description>TEMPO (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB0</status>
+                <midino>0x00</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>TRIM (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB0</status>
+                <midino>0x04</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>EQ HI (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB0</status>
+                <midino>0x07</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>EQ MID (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB0</status>
+                <midino>0x0B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>EQ LOW (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB0</status>
+                <midino>0x0F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>CHANNEL FADER (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB0</status>
+                <midino>0x13</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>JOG DIAL (DECK1)</description>
+                <group>[Channel1]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB0</status>
+                <midino>0x22</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <!-- DECK 2 buttons: note on (0x91) and note off (0x81) -->
+            <control>
+                <description>PLAY/PAUSE (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x91</status>
+                <midino>0x0B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PLAY/PAUSE (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x81</status>
+                <midino>0x0B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>CUE (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x91</status>
+                <midino>0x0C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>CUE (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x81</status>
+                <midino>0x0C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>LOOP IN (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x91</status>
+                <midino>0x10</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>LOOP IN (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x81</status>
+                <midino>0x10</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>LOOP OUT (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x91</status>
+                <midino>0x11</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>LOOP OUT (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x81</status>
+                <midino>0x11</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>SHIFT (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x91</status>
+                <midino>0x3F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>SHIFT (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x81</status>
+                <midino>0x3F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>JOG DIAL touch (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x91</status>
+                <midino>0x36</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>JOG DIAL touch (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x81</status>
+                <midino>0x36</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>4 BEAT / EXIT (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x91</status>
+                <midino>0x4D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>4 BEAT / EXIT (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x81</status>
+                <midino>0x4D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>CUE/LOOP CALL &lt; (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x91</status>
+                <midino>0x51</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>CUE/LOOP CALL &lt; (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x81</status>
+                <midino>0x51</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>CUE/LOOP CALL &gt; (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x91</status>
+                <midino>0x53</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>CUE/LOOP CALL &gt; (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x81</status>
+                <midino>0x53</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>CH CUE (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x91</status>
+                <midino>0x54</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>CH CUE (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x81</status>
+                <midino>0x54</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>BEAT SYNC (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x91</status>
+                <midino>0x58</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>BEAT SYNC (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x81</status>
+                <midino>0x58</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>HOT CUE MODE (shift: KEYBOARD) (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x91</status>
+                <midino>0x1B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>HOT CUE MODE (shift: KEYBOARD) (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x81</status>
+                <midino>0x1B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD FX 1 MODE (shift: PAD FX 2) (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x91</status>
+                <midino>0x1E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD FX 1 MODE (shift: PAD FX 2) (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x81</status>
+                <midino>0x1E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>BEAT JUMP MODE (shift: BEAT LOOP) (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x91</status>
+                <midino>0x20</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>BEAT JUMP MODE (shift: BEAT LOOP) (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x81</status>
+                <midino>0x20</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>SAMPLER MODE (shift: KEY SHIFT) (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x91</status>
+                <midino>0x22</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>SAMPLER MODE (shift: KEY SHIFT) (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x81</status>
+                <midino>0x22</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <!-- DECK 2 pads 1-8 (0x99); the pad mode is tracked in the script -->
+            <control>
+                <description>PAD 1 (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x99</status>
+                <midino>0x00</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 1 (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x89</status>
+                <midino>0x00</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 2 (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x99</status>
+                <midino>0x01</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 2 (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x89</status>
+                <midino>0x01</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 3 (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x99</status>
+                <midino>0x02</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 3 (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x89</status>
+                <midino>0x02</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 4 (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x99</status>
+                <midino>0x03</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 4 (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x89</status>
+                <midino>0x03</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 5 (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x99</status>
+                <midino>0x04</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 5 (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x89</status>
+                <midino>0x04</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 6 (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x99</status>
+                <midino>0x05</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 6 (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x89</status>
+                <midino>0x05</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 7 (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x99</status>
+                <midino>0x06</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 7 (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x89</status>
+                <midino>0x06</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 8 (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x99</status>
+                <midino>0x07</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>PAD 8 (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x89</status>
+                <midino>0x07</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <!-- DECK 2 knobs and faders (0xB1) -->
+            <control>
+                <description>TEMPO (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB1</status>
+                <midino>0x00</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>TRIM (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB1</status>
+                <midino>0x04</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>EQ HI (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB1</status>
+                <midino>0x07</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>EQ MID (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB1</status>
+                <midino>0x0B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>EQ LOW (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB1</status>
+                <midino>0x0F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>CHANNEL FADER (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB1</status>
+                <midino>0x13</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>JOG DIAL (DECK2)</description>
+                <group>[Channel2]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB1</status>
+                <midino>0x22</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <!-- Shared controls (0xB6) -->
+            <control>
+                <description>CROSSFADER</description>
+                <group>[Master]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB6</status>
+                <midino>0x1F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>HEADPHONES MIXING</description>
+                <group>[Master]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB6</status>
+                <midino>0x0C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>HEADPHONES LEVEL</description>
+                <group>[Master]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB6</status>
+                <midino>0x0D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>MIC LEVEL</description>
+                <group>[Master]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB6</status>
+                <midino>0x05</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+        </controls>
+        <outputs/>
+    </controller>
+</MixxxControllerPreset>
