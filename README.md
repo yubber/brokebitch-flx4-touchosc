@@ -6,6 +6,7 @@ TouchOSC MK1 layout and mappings for MIXXX, mirroring original FLX4 functionalit
 # Requirements
 - MIXXX as your DJ software (computer)
 - TouchOSC **MK1** app (tablet), ~5 USD
+  - The current TouchOSC app should also be backwards compatible with this
 - TouchOSC Bridge app (computer)
 
 # Installation
