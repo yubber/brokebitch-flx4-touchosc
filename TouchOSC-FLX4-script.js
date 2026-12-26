@@ -61,11 +61,28 @@ TouchOSCFLX4.config = {
     feedbackPollMs: 200,      // how often Mixxx's mixer positions are compared with what the layout shows
     touchHoldMs: 500,         // a control just moved on the layout is left alone for this long
 
+    // Channel level lights. The FLX4 gets the level as one CC per deck (0xB0 / 0xB1, controller 2).
+    // Layout LED k lights when that value reaches levelThresholds[k]. Green, green, green, yellow, red.
+    // The layout's LEDs use the same numbers: range (threshold - 1) .. threshold.
+    levelThresholds: [10, 38, 64, 96, 121],
+
+    instantDoublesMs: 500,    // press LOAD twice within this time to copy the other deck's track (Instant Doubles)
+
+    fxUnits: 4,               // effect units whose dry/wet knobs the FX mix dial controls
+    fxSyncedLightNote: 0x7F,  // note (channel 5) that lights "all FX mix knobs are equal" on the layout
+
     // The layout has one SHIFT button, so it shifts every deck (whichever MIDI channel it arrives on)
     sharedShift: true,
 };
 
 // MIDI note numbers (deck 1 = status 0x90, deck 2 = status 0x91), from the FLX4 list
+// Library buttons (FLX4: channel 7, status 0x96)
+TouchOSCFLX4.LIBRARY = {
+    browsePress: 0x41,  // rotary selector pressed
+    loadDeck1: 0x46,
+    loadDeck2: 0x47,
+};
+
 TouchOSCFLX4.NOTE = {
     play: 0x0B,
     cue: 0x0C,
@@ -124,6 +141,10 @@ TouchOSCFLX4.sharedFeedback = [
     ["[Master]", "headMix", 0xB6, 0x0C],
     ["[Master]", "headGain", 0xB6, 0x0D],
     ["[Microphone]", "volume", 0xB6, 0x05],
+    ["[Master]", "gain", 0xB6, 0x08],                      // MASTER LEVEL
+    ["[QuickEffectRack1_[Channel1]]", "super1", 0xB6, 0x17], // SMART CFX, deck 1
+    ["[QuickEffectRack1_[Channel2]]", "super1", 0xB6, 0x18], // SMART CFX, deck 2
+    [null, null, 0xB4, 0x02, () => TouchOSCFLX4.fxMixLowest()], // FX LEVEL/DEPTH: lowest dry/wet of all units
 ];
 
 //
@@ -208,6 +229,7 @@ TouchOSCFLX4.init = function() {
             connect("[Sampler" + s + "]", "track_loaded", refresh);
             connect("[Sampler" + s + "]", "play", refresh);
         }
+        connect(group, "vu_meter", (value) => TouchOSCFLX4.levelUpdate(d, value, false));
         connect(group, "pitch_adjust", refresh);
         connect(group, "track_loaded", () => {
             engine.setValue(group, "pitch_adjust", 0);
@@ -240,9 +262,11 @@ TouchOSCFLX4.syncAll = function() {
         TouchOSCFLX4.deckLed(d, N.pfl, engine.getValue(group, "pfl"));
         TouchOSCFLX4.loopEnabledChanged(d, engine.getValue(group, "loop_enabled"));
         TouchOSCFLX4.setMode(d, deck.mode);
+        TouchOSCFLX4.levelUpdate(d, engine.getValue(group, "vu_meter"), true);
         TouchOSCFLX4.mixerFeedback(d).forEach((item) => TouchOSCFLX4.sendParameter(item, true));
     });
     TouchOSCFLX4.sharedFeedback.forEach((item) => TouchOSCFLX4.sendParameter(item, true));
+    TouchOSCFLX4.updateFxSyncedLight(true);
 };
 
 TouchOSCFLX4.allMixerItems = function() {
@@ -254,7 +278,8 @@ TouchOSCFLX4.allMixerItems = function() {
 TouchOSCFLX4.sendParameter = function(item, force) {
     const cfg = TouchOSCFLX4.config;
     const id = item[2] + ":" + item[3];
-    const out = Math.max(0, Math.min(127, Math.round(engine.getParameter(item[0], item[1]) * 127)));
+    const parameter = item[4] ? item[4]() : engine.getParameter(item[0], item[1]);
+    const out = Math.max(0, Math.min(127, Math.round(parameter * 127)));
 
     if (!force) {
         // a finger is on this control right now
@@ -271,9 +296,156 @@ TouchOSCFLX4.sendParameter = function(item, force) {
 TouchOSCFLX4.pollMixer = function() {
     try {
         TouchOSCFLX4.allMixerItems().forEach((item) => TouchOSCFLX4.sendParameter(item, false));
+        TouchOSCFLX4.updateFxSyncedLight(false);
     } catch (error) {
         print("TouchOSC-FLX4: mixer feedback error: " + error);
     }
+};
+
+//
+// Browse / load (manual)
+//   Turn:          moves the cursor up / down in the library
+//   SHIFT + turn:  enlarges (right) or shrinks (left) the waveform
+//   Press:         moves the cursor between the crates and the track list
+//   SHIFT + press: moves it back
+//   LOAD:          loads the selected track into the deck
+//   LOAD twice:    Instant Doubles: the other deck's track is loaded into this deck, and if that deck
+//                  is playing it plays from the same position
+//   SHIFT + LOAD:  sorts the library on the FLX4 (not available here)
+//
+
+TouchOSCFLX4.anyShift = function() {
+    return TouchOSCFLX4.decks.some((deck) => deck.shift);
+};
+
+// The layout's encoder sends 0x3F (left) / 0x41 (right) like the jog wheel. The FLX4's own
+// encoding is 0x01 (right) / 0x7F (left), which is accepted as well.
+TouchOSCFLX4.encoderSteps = function(value) {
+    if (value >= 32 && value <= 96) { return value - 64; }
+    return value < 64 ? value : value - 128;
+};
+
+TouchOSCFLX4.browseTurn = function(value) {
+    const steps = TouchOSCFLX4.encoderSteps(value);
+
+    if (steps === 0) { return; }
+    if (TouchOSCFLX4.anyShift()) {
+        TouchOSCFLX4.decks.forEach(function(deck) {
+            script.triggerControl(deck.group, steps > 0 ? "waveform_zoom_down" : "waveform_zoom_up", 100);
+        });
+        return;
+    }
+    engine.setValue("[Library]", "MoveVertical", steps);
+};
+
+TouchOSCFLX4.libraryButton = function(control, value) {
+    const L = TouchOSCFLX4.LIBRARY;
+    const pressed = value > 0;
+    let group;
+    let key;
+
+    if (control === L.browsePress) {
+        group = "[Library]";
+        key = TouchOSCFLX4.anyShift() ? "MoveFocusBackward" : "MoveFocusForward";
+    } else if (control === L.loadDeck1 || control === L.loadDeck2) {
+        if (pressed && TouchOSCFLX4.anyShift()) { return; } // SHIFT + LOAD sorts the library on the FLX4
+        group = control === L.loadDeck1 ? "[Channel1]" : "[Channel2]";
+        key = "LoadSelectedTrack";
+    } else {
+        print("TouchOSC-FLX4: unhandled library button 0x" + control.toString(16));
+        return;
+    }
+
+    // the release goes to the control the press went to
+    TouchOSCFLX4.libraryHeld = TouchOSCFLX4.libraryHeld || {};
+    if (pressed) {
+        if (TouchOSCFLX4.libraryHeld[control]) { return; } // still held: a repeated message, not a new press
+
+        if (control === L.loadDeck1 || control === L.loadDeck2) {
+            const deckIndex = control === L.loadDeck1 ? 0 : 1;
+            const otherGroup = deckIndex === 0 ? "[Channel2]" : "[Channel1]";
+            const now = Date.now();
+            TouchOSCFLX4.lastLoadPress = TouchOSCFLX4.lastLoadPress || [0, 0];
+
+            // Instant Doubles: second press within the window copies the other deck (track and position)
+            if (TouchOSCFLX4.lastLoadPress[deckIndex] &&
+                now - TouchOSCFLX4.lastLoadPress[deckIndex] <= TouchOSCFLX4.config.instantDoublesMs &&
+                engine.getValue(otherGroup, "track_loaded") > 0) {
+                TouchOSCFLX4.lastLoadPress[deckIndex] = 0;
+                engine.setValue(group, "CloneFromDeck", deckIndex === 0 ? 2 : 1);
+                return;
+            }
+            TouchOSCFLX4.lastLoadPress[deckIndex] = now;
+        }
+
+        TouchOSCFLX4.libraryHeld[control] = [group, key];
+        engine.setValue(group, key, 1);
+    } else if (TouchOSCFLX4.libraryHeld[control]) {
+        const held = TouchOSCFLX4.libraryHeld[control];
+        engine.setValue(held[0], held[1], 0);
+        delete TouchOSCFLX4.libraryHeld[control];
+    }
+};
+
+//
+// Channel level lights
+// The level is quantised to the number of lit LEDs, and only sent when that number changes.
+//
+
+TouchOSCFLX4.levelUpdate = function(d, level, force) {
+    const deck = TouchOSCFLX4.decks[d];
+    const thresholds = TouchOSCFLX4.config.levelThresholds;
+    const scaled = level * 127;
+    let lit = 0;
+
+    if (!deck) { return; }
+    for (let i = 0; i < thresholds.length; i++) {
+        if (scaled >= thresholds[i]) { lit = i + 1; }
+    }
+    if (!force && lit === deck.levelLit) { return; }
+    deck.levelLit = lit;
+    midi.sendShortMsg(0xB0 + d, 0x02, lit > 0 ? thresholds[lit - 1] : 0);
+};
+
+//
+// FX MIX (dry/wet)
+// Mixxx has one dry/wet knob per effect unit. The dial shows the lowest of them; turning the dial
+// sets all of them. The "synced" light is on while all knobs are at the same level.
+//
+
+TouchOSCFLX4.fxMixes = function() {
+    const mixes = [];
+    for (let u = 1; u <= TouchOSCFLX4.config.fxUnits; u++) {
+        mixes.push(engine.getParameter("[EffectRack1_EffectUnit" + u + "]", "mix"));
+    }
+    return mixes;
+};
+
+TouchOSCFLX4.fxMixLowest = function() {
+    return Math.min.apply(null, TouchOSCFLX4.fxMixes());
+};
+
+TouchOSCFLX4.fxMixSynced = function() {
+    const mixes = TouchOSCFLX4.fxMixes();
+    return Math.max.apply(null, mixes) - Math.min.apply(null, mixes) < 0.5 / 127; // same at the layout's resolution
+};
+
+TouchOSCFLX4.fxDepthInput = function(value) {
+    const id = "180:2"; // 0xB4, 0x02
+    TouchOSCFLX4.lastSent[id] = value;
+    TouchOSCFLX4.lastInTime[id] = Date.now();
+    for (let u = 1; u <= TouchOSCFLX4.config.fxUnits; u++) {
+        engine.setParameter("[EffectRack1_EffectUnit" + u + "]", "mix", value / 127);
+    }
+    TouchOSCFLX4.updateFxSyncedLight(false);
+};
+
+TouchOSCFLX4.updateFxSyncedLight = function(force) {
+    const synced = TouchOSCFLX4.fxMixSynced();
+
+    if (!force && synced === TouchOSCFLX4.fxSyncedSent) { return; }
+    TouchOSCFLX4.fxSyncedSent = synced;
+    TouchOSCFLX4.led(0x94, TouchOSCFLX4.config.fxSyncedLightNote, synced);
 };
 
 TouchOSCFLX4.shutdown = function() {
@@ -286,6 +458,7 @@ TouchOSCFLX4.shutdown = function() {
         if (deck.scratchTimer) { engine.stopTimer(deck.scratchTimer); }
         if (deck.syncTimer) { engine.stopTimer(deck.syncTimer); }
 
+        midi.sendShortMsg(0xB0 + deck.index, 0x02, 0); // level lights off
         [N.play, N.cue, N.sync, N.pfl, N.loopIn, N.loopOut, N.reloop].forEach(function(note) {
             TouchOSCFLX4.deckLed(deck.index, note, false);
         });
@@ -320,9 +493,11 @@ TouchOSCFLX4.input = function(channel, control, value, status, group) {
         if (TouchOSCFLX4.isDuplicate(status, control, value)) { return; }
         if (ch <= 1) { return TouchOSCFLX4.deckButton(ch, control, value); }
         if (ch === 7 || ch === 9) { return TouchOSCFLX4.padInput((ch - 7) / 2, control, value); }
+        if (ch === 6) { return TouchOSCFLX4.libraryButton(control, value); }
     } else if (type === 0xB0) {
         if (ch <= 1) { return TouchOSCFLX4.deckControl(ch, control, value); }
         if (ch === 6) { return TouchOSCFLX4.sharedControl(control, value); }
+        if (ch === 4 && control === 0x02) { return TouchOSCFLX4.fxDepthInput(value); } // FX LEVEL/DEPTH
     }
 
     print("TouchOSC-FLX4: unhandled message status=0x" + status.toString(16) + " control=0x" + control.toString(16));
@@ -689,6 +864,18 @@ TouchOSCFLX4.sharedControl = function(control, value) {
         break;
     case 0x0D: // HEADPHONES LEVEL
         rp(0xB6, control, value, "[Master]", "headGain");
+        break;
+    case 0x40: // ROTARY SELECTOR (turn)
+        TouchOSCFLX4.browseTurn(value);
+        break;
+    case 0x17: // SMART CFX, deck 1 (quick effect knob)
+        rp(0xB6, control, value, "[QuickEffectRack1_[Channel1]]", "super1");
+        break;
+    case 0x18: // SMART CFX, deck 2
+        rp(0xB6, control, value, "[QuickEffectRack1_[Channel2]]", "super1");
+        break;
+    case 0x08: // MASTER LEVEL
+        rp(0xB6, control, value, "[Master]", "gain");
         break;
     case 0x05: // MIC LEVEL
         rp(0xB6, control, value, "[Microphone]", "volume");

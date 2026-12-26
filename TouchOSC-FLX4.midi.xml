@@ -1078,6 +1078,46 @@
             </control>
             <!-- Shared controls (0xB6) -->
             <control>
+                <description>BROWSE (turn)</description>
+                <group>[Master]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB6</status>
+                <midino>0x40</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>SMART CFX (DECK1)</description>
+                <group>[Master]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB6</status>
+                <midino>0x17</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>SMART CFX (DECK2)</description>
+                <group>[Master]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB6</status>
+                <midino>0x18</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>MASTER LEVEL</description>
+                <group>[Master]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB6</status>
+                <midino>0x08</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
                 <description>CROSSFADER</description>
                 <group>[Master]</group>
                 <key>TouchOSCFLX4.input</key>
@@ -1113,6 +1153,78 @@
                 <key>TouchOSCFLX4.input</key>
                 <status>0xB6</status>
                 <midino>0x05</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <!-- FX LEVEL/DEPTH (0xB4): dry/wet of all effect units -->
+            <control>
+                <description>FX LEVEL/DEPTH</description>
+                <group>[Master]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0xB4</status>
+                <midino>0x02</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <!-- BROWSE press and LOAD (0x96) -->
+            <control>
+                <description>BROWSE (press)</description>
+                <group>[Library]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x96</status>
+                <midino>0x41</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>BROWSE (press)</description>
+                <group>[Library]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x86</status>
+                <midino>0x41</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>LOAD (DECK1)</description>
+                <group>[Library]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x96</status>
+                <midino>0x46</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>LOAD (DECK1)</description>
+                <group>[Library]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x86</status>
+                <midino>0x46</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>LOAD (DECK2)</description>
+                <group>[Library]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x96</status>
+                <midino>0x47</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <description>LOAD (DECK2)</description>
+                <group>[Library]</group>
+                <key>TouchOSCFLX4.input</key>
+                <status>0x86</status>
+                <midino>0x47</midino>
                 <options>
                     <script-binding/>
                 </options>
